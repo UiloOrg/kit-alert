@@ -6,7 +6,6 @@ Page-level semantic notice with a dismissible lifecycle.
 
 - Category：Feedback
 - Since：0.1.0
-- Docs：[alert](../../../docs/en/components/alert.md)
 
 ## Install
 
@@ -50,25 +49,25 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### Props
 
-| Prop          | Type           | Default  | Description                           |
-| ------------- | -------------- | -------- | ------------------------------------- |
-| `variant?`    | `AlertVariant` | `'info'` | Semantic type.                        |
-| `title?`      | `string`       | `—`      | Title.                                |
-| `closable?`   | `boolean`      | `false`  | Whether the alert can be dismissed.   |
-| `closeLabel?` | `string`       | `—`      | Accessible name for the close button. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant?` | `AlertVariant` | `'info'` | Semantic type. |
+| `title?` | `string` | `—` | Title. |
+| `closable?` | `boolean` | `false` | Whether the alert can be dismissed. |
+| `closeLabel?` | `string` | `—` | Accessible name for the close button. |
 
 ### Events
 
-| Event   | Payload | Description                               |
-| ------- | ------- | ----------------------------------------- |
-| `close` | `[]`    | Emitted when the close button is clicked. |
+| Event | Payload | Description |
+| --- | --- | --- |
+| `close` | `[]` | Emitted when the close button is clicked. |
 
 ### Slots
 
-| Slot      | Description   |
-| --------- | ------------- |
+| Slot | Description |
+| --- | --- |
 | `default` | Body content. |
-| `title`   | Custom title. |
+| `title` | Custom title. |
 
 ## Examples
 
