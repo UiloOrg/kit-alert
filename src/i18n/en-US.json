@@ -1,0 +1,12 @@
+{
+  "meta.title": "Alert",
+  "meta.description": "Page-level semantic notice with a dismissible lifecycle.",
+  "props.variant": "Semantic type.",
+  "props.title": "Title.",
+  "props.closable": "Whether the alert can be dismissed.",
+  "events.close": "Emitted when the close button is clicked.",
+  "slots.default": "Body content.",
+  "slots.title": "Custom title.",
+  "examples.BasicDemo": "Basic usage",
+  "props.closeLabel": "Accessible name for the close button."
+}
