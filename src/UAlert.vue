@@ -89,7 +89,7 @@ defineSlots<Slots>();
   background: transparent;
   color: inherit;
   font-size: var(--uilo-font-size-16);
-  line-height: 1;
+  line-height: var(--uilo-line-height-none);
   cursor: pointer;
   opacity: 0.7;
 }
