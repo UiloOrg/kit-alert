@@ -1,4 +1,6 @@
+import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
+import { h } from 'vue';
 import { describe, expect, it } from 'vitest';
 
 import UAlert from '../src/UAlert.vue';
@@ -19,5 +21,16 @@ describe('UAlert', () => {
     const wrapper = mount(UAlert, { props: { closable: true } });
     await wrapper.find('.u-alert__close').trigger('click');
     expect(wrapper.emitted('close')).toHaveLength(1);
+  });
+
+  it('关闭按钮使用内置本地化名称', () => {
+    const zh = mount(UAlert, { props: { closable: true } });
+    expect(zh.find('.u-alert__close').attributes('aria-label')).toBe('关闭');
+
+    const en = mount(UiloConfigProvider, {
+      props: { config: { locale: enUS, localeName: 'en-US' } },
+      slots: { default: () => h(UAlert, { closable: true }) },
+    });
+    expect(en.find('.u-alert__close').attributes('aria-label')).toBe('Close');
   });
 });

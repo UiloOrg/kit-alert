@@ -6,17 +6,12 @@ Page-level semantic notice with a dismissible lifecycle.
 
 - Category：Feedback
 - Since：0.1.0
+- Repository：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-alert
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-alert/style.css';
 ```
 
 ## Usage
@@ -45,16 +40,20 @@ import { UAlert } from '@uilo/kit-alert';
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop          | Type           | Default  | Description                           |
-| ------------- | -------------- | -------- | ------------------------------------- |
-| `variant?`    | `AlertVariant` | `'info'` | Semantic type.                        |
-| `title?`      | `string`       | `—`      | Title.                                |
-| `closable?`   | `boolean`      | `false`  | Whether the alert can be dismissed.   |
-| `closeLabel?` | `string`       | `—`      | Accessible name for the close button. |
+| Prop          | Type           | Default                   | Description                           |
+| ------------- | -------------- | ------------------------- | ------------------------------------- |
+| `variant?`    | `AlertVariant` | `'info'`                  | Semantic type.                        |
+| `title?`      | `string`       | `—`                       | Title.                                |
+| `closable?`   | `boolean`      | `false`                   | Whether the alert can be dismissed.   |
+| `closeLabel?` | `string`       | `内置“关闭”（随 locale）` | Accessible name for the close button. |
 
 ### Events
 
@@ -68,7 +67,3 @@ import { UAlert } from '@uilo/kit-alert';
 | --------- | ------------- |
 | `default` | Body content. |
 | `title`   | Custom title. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage

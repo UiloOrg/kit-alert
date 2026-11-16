@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UAlert } from '../src';
+import { UAlert } from '@uilo/kit-alert';
 </script>
 
 <template>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useUiloLocale } from '@uilo/kit-config';
+
 import type { Emits, Props, Slots } from './alert.types';
 
 withDefaults(defineProps<Props>(), {
@@ -9,6 +11,7 @@ withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits<Emits>();
+const { locale } = useUiloLocale();
 defineSlots<Slots>();
 </script>
 
@@ -24,7 +27,7 @@ defineSlots<Slots>();
       v-if="closable"
       type="button"
       class="u-alert__close"
-      :aria-label="closeLabel || undefined"
+      :aria-label="closeLabel || locale.common.close"
       @click="emit('close')"
     >
       ×

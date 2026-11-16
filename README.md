@@ -6,17 +6,12 @@
 
 - 分类：反馈
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-alert
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-alert/style.css';
 ```
 
 ## 使用
@@ -43,16 +38,20 @@ import { UAlert } from '@uilo/kit-alert';
 </style>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
 
-| 属性          | 类型           | 默认值   | 说明                   |
-| ------------- | -------------- | -------- | ---------------------- |
-| `variant?`    | `AlertVariant` | `'info'` | 语义类型。             |
-| `title?`      | `string`       | `—`      | 标题。                 |
-| `closable?`   | `boolean`      | `false`  | 是否可关闭。           |
-| `closeLabel?` | `string`       | `—`      | 关闭按钮的无障碍名称。 |
+| 属性          | 类型           | 默认值                    | 说明                   |
+| ------------- | -------------- | ------------------------- | ---------------------- |
+| `variant?`    | `AlertVariant` | `'info'`                  | 语义类型。             |
+| `title?`      | `string`       | `—`                       | 标题。                 |
+| `closable?`   | `boolean`      | `false`                   | 是否可关闭。           |
+| `closeLabel?` | `string`       | `内置“关闭”（随 locale）` | 关闭按钮的无障碍名称。 |
 
 ### 事件
 
@@ -66,7 +65,3 @@ import { UAlert } from '@uilo/kit-alert';
 | --------- | ------------ |
 | `default` | 正文内容。   |
 | `title`   | 自定义标题。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法

@@ -21,7 +21,8 @@ export interface Props {
    */
   closable?: boolean;
   /** 关闭按钮的无障碍名称。
-   * @en Accessible name for the close button. */
+   * @default 内置“关闭”（随 locale）
+   * @en Accessible name for the close button; defaults to the current locale label. */
   closeLabel?: string;
 }
 
