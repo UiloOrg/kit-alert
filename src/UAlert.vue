@@ -39,37 +39,30 @@ defineSlots<Slots>();
 .u-alert {
   display: flex;
   align-items: flex-start;
-  gap: var(--uilo-space-3);
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--uilo-space-2);
   padding: var(--uilo-space-3) var(--uilo-space-4);
-  border: 1px solid transparent;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-left: 2px solid var(--uilo-color-state-info);
   border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-surface);
+  color: var(--uilo-color-text-primary);
   font-family: var(--uilo-font-sans);
   font-size: var(--uilo-font-size-13);
   line-height: var(--uilo-line-height-body);
 }
 
-.u-alert--info {
-  border-color: var(--uilo-color-state-info);
-  background: var(--uilo-color-state-info-bg);
-  color: var(--uilo-color-state-info-fg);
-}
-
 .u-alert--success {
-  border-color: var(--uilo-color-state-success);
-  background: var(--uilo-color-state-success-bg);
-  color: var(--uilo-color-state-success-fg);
+  border-left-color: var(--uilo-color-state-success);
 }
 
 .u-alert--warning {
-  border-color: var(--uilo-color-state-warning);
-  background: var(--uilo-color-state-warning-bg);
-  color: var(--uilo-color-state-warning-fg);
+  border-left-color: var(--uilo-color-state-warning);
 }
 
 .u-alert--danger {
-  border-color: var(--uilo-color-state-danger);
-  background: var(--uilo-color-state-danger-bg);
-  color: var(--uilo-color-state-danger-fg);
+  border-left-color: var(--uilo-color-state-danger);
 }
 
 .u-alert__content {
@@ -79,7 +72,11 @@ defineSlots<Slots>();
 
 .u-alert__title {
   margin: 0 0 var(--uilo-space-1);
-  font-weight: var(--uilo-font-weight-semibold);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.u-alert__body {
+  color: var(--uilo-color-text-secondary);
 }
 
 .u-alert__body:empty {
@@ -87,17 +84,28 @@ defineSlots<Slots>();
 }
 
 .u-alert__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--uilo-space-6);
+  height: var(--uilo-space-6);
   padding: 0;
   border: 0;
+  border-radius: var(--uilo-radius-sm);
   background: transparent;
-  color: inherit;
+  color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-16);
   line-height: var(--uilo-line-height-none);
   cursor: pointer;
-  opacity: 0.7;
 }
 
 .u-alert__close:hover {
-  opacity: 1;
+  color: var(--uilo-color-text-primary);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.u-alert__close:focus-visible {
+  outline: 2px solid var(--uilo-color-action-primary);
+  outline-offset: 2px;
 }
 </style>
