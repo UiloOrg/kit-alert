@@ -1,22 +1,22 @@
-# UAlert 提示条
+# UAlert Alert
 
-简体中文 | [English](https://github.com/UiloOrg/kit-alert/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-alert/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-页面级语义提示，支持生命周期关闭。
+Page-level semantic notice with a dismissible lifecycle.
 
-- 分类：反馈
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
+- Category：Feedback
+- Since：0.1.0
+- Repository：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-alert
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -26,21 +26,21 @@ import { UAlert } from '@uilo/kit-alert';
 <template>
   <div class="example-column">
     <section class="demo-item">
-      <h3 class="demo-item__title">信息提示</h3>
-      <UAlert variant="info" title="提示">新版本将在后台下载。</UAlert>
+      <h3 class="demo-item__title">Info alert</h3>
+      <UAlert variant="info" title="Info">A new version will download in the background.</UAlert>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">成功提示</h3>
-      <UAlert variant="success" title="已保存">配置已同步到全部设备。</UAlert>
+      <h3 class="demo-item__title">Success alert</h3>
+      <UAlert variant="success" title="Saved">Settings are synced to all devices.</UAlert>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">警告提示</h3>
-      <UAlert variant="warning" title="注意">该操作会短暂中断下载。</UAlert>
+      <h3 class="demo-item__title">Heads up</h3>
+      <UAlert variant="warning" title="Heads up">This briefly interrupts downloads.</UAlert>
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">可关闭提示</h3>
-      <UAlert variant="danger" title="失败" closable close-label="关闭"
-        >校验未通过，请重试。</UAlert
+      <h3 class="demo-item__title">Closable alert</h3>
+      <UAlert variant="danger" title="Failed" closable close-label="Close"
+        >Verification failed. Try again.</UAlert
       >
     </section>
   </div>
@@ -69,39 +69,39 @@ import { UAlert } from '@uilo/kit-alert';
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性          | 类型           | 默认值                    | 说明                   |
-| ------------- | -------------- | ------------------------- | ---------------------- |
-| `variant?`    | `AlertVariant` | `'info'`                  | 语义类型。             |
-| `title?`      | `string`       | `—`                       | 标题。                 |
-| `closable?`   | `boolean`      | `false`                   | 是否可关闭。           |
-| `closeLabel?` | `string`       | `内置“关闭”（随 locale）` | 关闭按钮的无障碍名称。 |
+| Prop          | Type           | Default                   | Description                           |
+| ------------- | -------------- | ------------------------- | ------------------------------------- |
+| `variant?`    | `AlertVariant` | `'info'`                  | Semantic type.                        |
+| `title?`      | `string`       | `—`                       | Title.                                |
+| `closable?`   | `boolean`      | `false`                   | Whether the alert can be dismissed.   |
+| `closeLabel?` | `string`       | `内置“关闭”（随 locale）` | Accessible name for the close button. |
 
-### 事件
+### Events
 
-| 事件    | 参数 | 说明           |
-| ------- | ---- | -------------- |
-| `close` | `[]` | 点击关闭按钮。 |
+| Event   | Payload | Description                               |
+| ------- | ------- | ----------------------------------------- |
+| `close` | `[]`    | Emitted when the close button is clicked. |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明         |
-| --------- | ---- | ------------ |
-| `default` | —    | 正文内容。   |
-| `title`   | —    | 自定义标题。 |
+| Slot      | Payload | Description   |
+| --------- | ------- | ------------- |
+| `default` | —       | Body content. |
+| `title`   | —       | Custom title. |
 
-### 类型定义
+### Type definitions
 
 #### `AlertVariant`
 
-提示类型。
+Alert variant.
 
 ```ts
 'info' | 'success' | 'warning' | 'danger';
