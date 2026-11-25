@@ -4,4 +4,4 @@ export type {
   Emits as AlertEmits,
   Props as AlertProps,
   Slots as AlertSlots,
-} from './alert.types';
+} from './UAlert.vue';
