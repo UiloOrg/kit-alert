@@ -9,6 +9,7 @@
 - 分类：反馈
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
+- 文档：[uilo.dev/zh-CN/components/alert](https://uilo.dev/zh-CN/components/alert)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-alert
 ```
 
 ## 使用
+
+```ts
+import { UAlert } from '@uilo/kit-alert';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -68,10 +75,6 @@ import { UAlert } from '@uilo/kit-alert';
 }
 </style>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

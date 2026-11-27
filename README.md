@@ -9,6 +9,7 @@ Page-level semantic notice with a dismissible lifecycle.
 - Category：Feedback
 - Since：0.1.0
 - Repository：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
+- Documentation：[uilo.dev/components/alert](https://uilo.dev/components/alert)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-alert
 ```
 
 ## Usage
+
+```ts
+import { UAlert } from '@uilo/kit-alert';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -69,20 +76,16 @@ import { UAlert } from '@uilo/kit-alert';
 </style>
 ```
 
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
-
 ## API
 
 ### Props
 
-| Prop          | Type           | Default                   | Description                           |
-| ------------- | -------------- | ------------------------- | ------------------------------------- |
-| `variant?`    | `AlertVariant` | `'info'`                  | Semantic type.                        |
-| `title?`      | `string`       | `—`                       | Title.                                |
-| `closable?`   | `boolean`      | `false`                   | Whether the alert can be dismissed.   |
-| `closeLabel?` | `string`       | `内置“关闭”（随 locale）` | Accessible name for the close button. |
+| Prop          | Type           | Default                           | Description                           |
+| ------------- | -------------- | --------------------------------- | ------------------------------------- |
+| `variant?`    | `AlertVariant` | `'info'`                          | Semantic type.                        |
+| `title?`      | `string`       | `—`                               | Title.                                |
+| `closable?`   | `boolean`      | `false`                           | Whether the alert can be dismissed.   |
+| `closeLabel?` | `string`       | `Built-in "Close" (locale-aware)` | Accessible name for the close button. |
 
 ### Events
 
