@@ -3,6 +3,7 @@
   "meta.description": "页面级语义提示，支持图标、操作区、关闭生命周期、实色/通栏与居中布局。",
   "props.variant": "语义类型。",
   "props.title": "标题。",
+  "props.description": "补充描述，显示在标题下方。",
   "props.closable": "是否可关闭。",
   "props.closeLabel": "关闭按钮的无障碍名称。",
   "props.showIcon": "是否展示类型图标。",
@@ -14,7 +15,9 @@
   "events.close": "点击关闭按钮。",
   "slots.default": "正文内容。",
   "slots.title": "自定义标题。",
+  "slots.description": "自定义描述。",
   "slots.icon": "自定义类型图标。",
+  "slots.close-icon": "自定义关闭图标。",
   "slots.action": "右侧操作区。",
   "examples.BasicDemo": "基础用法"
 }

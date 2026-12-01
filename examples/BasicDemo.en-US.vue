@@ -6,9 +6,14 @@ import { UAlert } from '@uilo/kit-alert';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">Info alert</h3>
-      <UAlert variant="info" title="Info" show-icon
-        >A new version will download in the background.</UAlert
+      <UAlert
+        variant="info"
+        title="Info"
+        description="You will be prompted to restart after the download completes."
+        show-icon
       >
+        A new version will download in the background.
+      </UAlert>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Success alert</h3>

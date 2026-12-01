@@ -53,6 +53,15 @@ describe('UAlert', () => {
     expect(wrapper.find('.u-alert__icon').text()).toBe('!');
   });
 
+  it('支持描述与自定义关闭图标', () => {
+    const wrapper = mount(UAlert, {
+      props: { title: '标题', description: '描述', closable: true },
+      slots: { 'close-icon': () => '✕' },
+    });
+    expect(wrapper.find('.u-alert__description').text()).toBe('描述');
+    expect(wrapper.find('.u-alert__close').text()).toBe('✕');
+  });
+
   it('支持 filled、banner、center 与 status 角色', () => {
     const wrapper = mount(UAlert, {
       props: { filled: true, banner: true, center: true, role: 'status' },

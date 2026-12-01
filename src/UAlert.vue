@@ -15,6 +15,9 @@ export interface Props {
   /** 标题。
    * @en Title. */
   title?: string;
+  /** 补充描述，显示在标题下方。
+   * @en Supplementary description below the title. */
+  description?: string;
   /**
    * 是否可关闭。
    * @default false
@@ -68,9 +71,15 @@ export interface Slots {
   /** 自定义标题。
    * @en Custom title. */
   title: () => unknown;
+  /** 自定义描述。
+   * @en Custom description. */
+  description: () => unknown;
   /** 自定义类型图标。
    * @en Custom type icon. */
   icon: () => unknown;
+  /** 自定义关闭图标。
+   * @en Custom close icon. */
+  'close-icon': () => unknown;
   /** 右侧操作区。
    * @en Action area on the right. */
   action: () => unknown;
@@ -84,6 +93,7 @@ import { computed } from 'vue';
 const props = withDefaults(defineProps<Props>(), {
   variant: 'info',
   title: '',
+  description: '',
   closable: false,
   closeLabel: '',
   showIcon: false,
@@ -129,6 +139,9 @@ const glyph = computed(
       <p v-if="title || $slots.title" class="u-alert__title">
         <slot name="title">{{ title }}</slot>
       </p>
+      <p v-if="description || $slots.description" class="u-alert__description">
+        <slot name="description">{{ description }}</slot>
+      </p>
       <div class="u-alert__body"><slot /></div>
     </div>
     <div v-if="$slots.action" class="u-alert__action"><slot name="action" /></div>
@@ -140,7 +153,7 @@ const glyph = computed(
       :aria-label="closeLabel || locale.common.close"
       @click="emit('close')"
     >
-      {{ closeText || '×' }}
+      <slot name="close-icon">{{ closeText || '×' }}</slot>
     </button>
   </div>
 </template>
@@ -200,6 +213,7 @@ const glyph = computed(
   color: var(--uilo-color-action-primary-fg);
 }
 
+.u-alert--filled .u-alert__description,
 .u-alert--filled .u-alert__body,
 .u-alert--filled .u-alert__close {
   color: inherit;
@@ -231,6 +245,11 @@ const glyph = computed(
 .u-alert__title {
   margin: 0 0 var(--uilo-space-1);
   font-weight: var(--uilo-font-weight-medium);
+}
+
+.u-alert__description {
+  margin: 0 0 var(--uilo-space-1);
+  color: var(--uilo-color-text-secondary);
 }
 
 .u-alert__body {

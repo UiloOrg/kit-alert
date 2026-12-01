@@ -6,7 +6,9 @@ import { UAlert } from '@uilo/kit-alert';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">信息提示</h3>
-      <UAlert variant="info" title="提示" show-icon>新版本将在后台下载。</UAlert>
+      <UAlert variant="info" title="提示" description="下载完成后会提示重启。" show-icon>
+        新版本将在后台下载。
+      </UAlert>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">成功提示</h3>

@@ -34,9 +34,14 @@ import { UAlert } from '@uilo/kit-alert';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">Info alert</h3>
-      <UAlert variant="info" title="Info" show-icon
-        >A new version will download in the background.</UAlert
+      <UAlert
+        variant="info"
+        title="Info"
+        description="You will be prompted to restart after the download completes."
+        show-icon
       >
+        A new version will download in the background.
+      </UAlert>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Success alert</h3>
@@ -116,18 +121,19 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### Props
 
-| Prop          | Type                  | Default                           | Description                                                               |
-| ------------- | --------------------- | --------------------------------- | ------------------------------------------------------------------------- |
-| `variant?`    | `AlertVariant`        | `'info'`                          | Semantic type.                                                            |
-| `title?`      | `string`              | `—`                               | Title.                                                                    |
-| `closable?`   | `boolean`             | `false`                           | Whether the alert can be dismissed.                                       |
-| `closeLabel?` | `string`              | `Built-in "Close" (locale-aware)` | Accessible name for the close button.                                     |
-| `showIcon?`   | `boolean`             | `false`                           | Whether to show the type icon.                                            |
-| `center?`     | `boolean`             | `false`                           | Whether to center the content.                                            |
-| `banner?`     | `boolean`             | `false`                           | Whether to render as a full-width banner.                                 |
-| `filled?`     | `boolean`             | `false`                           | Whether to use a filled background.                                       |
-| `closeText?`  | `string`              | `—`                               | Close button text; replaces the default ×.                                |
-| `role?`       | `'alert' \| 'status'` | `'alert'`                         | Semantic role; use alert for urgent messages and status for routine ones. |
+| Prop           | Type                  | Default                           | Description                                                               |
+| -------------- | --------------------- | --------------------------------- | ------------------------------------------------------------------------- |
+| `variant?`     | `AlertVariant`        | `'info'`                          | Semantic type.                                                            |
+| `title?`       | `string`              | `—`                               | Title.                                                                    |
+| `description?` | `string`              | `—`                               | Supplementary description below the title.                                |
+| `closable?`    | `boolean`             | `false`                           | Whether the alert can be dismissed.                                       |
+| `closeLabel?`  | `string`              | `Built-in "Close" (locale-aware)` | Accessible name for the close button.                                     |
+| `showIcon?`    | `boolean`             | `false`                           | Whether to show the type icon.                                            |
+| `center?`      | `boolean`             | `false`                           | Whether to center the content.                                            |
+| `banner?`      | `boolean`             | `false`                           | Whether to render as a full-width banner.                                 |
+| `filled?`      | `boolean`             | `false`                           | Whether to use a filled background.                                       |
+| `closeText?`   | `string`              | `—`                               | Close button text; replaces the default ×.                                |
+| `role?`        | `'alert' \| 'status'` | `'alert'`                         | Semantic role; use alert for urgent messages and status for routine ones. |
 
 ### Events
 
@@ -137,12 +143,14 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### Slots
 
-| Slot      | Payload | Description               |
-| --------- | ------- | ------------------------- |
-| `default` | —       | Body content.             |
-| `title`   | —       | Custom title.             |
-| `icon`    | —       | Custom type icon.         |
-| `action`  | —       | Action area on the right. |
+| Slot          | Payload | Description               |
+| ------------- | ------- | ------------------------- |
+| `default`     | —       | Body content.             |
+| `title`       | —       | Custom title.             |
+| `description` | —       | Custom description.       |
+| `icon`        | —       | Custom type icon.         |
+| `close-icon`  | —       | Custom close icon.        |
+| `action`      | —       | Action area on the right. |
 
 ### Type definitions
 

@@ -3,6 +3,7 @@
   "meta.description": "Page-level semantic notice with icons, actions, dismissible lifecycle, filled/banner and centered layouts.",
   "props.variant": "Semantic type.",
   "props.title": "Title.",
+  "props.description": "Supplementary description below the title.",
   "props.closable": "Whether the alert can be dismissed.",
   "props.closeLabel": "Accessible name for the close button.",
   "props.showIcon": "Whether to show the type icon.",
@@ -14,7 +15,9 @@
   "events.close": "Emitted when the close button is clicked.",
   "slots.default": "Body content.",
   "slots.title": "Custom title.",
+  "slots.description": "Custom description.",
   "slots.icon": "Custom type icon.",
+  "slots.close-icon": "Custom close icon.",
   "slots.action": "Action area on the right.",
   "examples.BasicDemo": "Basic usage"
 }
