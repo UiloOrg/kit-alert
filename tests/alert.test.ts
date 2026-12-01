@@ -33,4 +33,33 @@ describe('UAlert', () => {
     });
     expect(en.find('.u-alert__close').attributes('aria-label')).toBe('Close');
   });
+
+  it('支持图标、操作区与关闭文本', () => {
+    const wrapper = mount(UAlert, {
+      props: { closable: true, showIcon: true, closeText: '知道了' },
+      slots: { action: () => h('button', '撤销') },
+    });
+    expect(wrapper.find('.u-alert__icon').text()).toBe('i');
+    expect(wrapper.find('.u-alert__action').text()).toBe('撤销');
+    expect(wrapper.find('.u-alert__close').text()).toBe('知道了');
+    expect(wrapper.find('.u-alert__close').classes()).toContain('u-alert__close--text');
+  });
+
+  it('图标插槽优先于内置图标', () => {
+    const wrapper = mount(UAlert, {
+      props: { showIcon: true },
+      slots: { icon: () => '!' },
+    });
+    expect(wrapper.find('.u-alert__icon').text()).toBe('!');
+  });
+
+  it('支持 filled、banner、center 与 status 角色', () => {
+    const wrapper = mount(UAlert, {
+      props: { filled: true, banner: true, center: true, role: 'status' },
+    });
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['u-alert--filled', 'u-alert--banner', 'u-alert--center']),
+    );
+    expect(wrapper.attributes('role')).toBe('status');
+  });
 });

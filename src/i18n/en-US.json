@@ -1,12 +1,20 @@
 {
   "meta.title": "Alert",
-  "meta.description": "Page-level semantic notice with a dismissible lifecycle.",
+  "meta.description": "Page-level semantic notice with icons, actions, dismissible lifecycle, filled/banner and centered layouts.",
   "props.variant": "Semantic type.",
   "props.title": "Title.",
   "props.closable": "Whether the alert can be dismissed.",
+  "props.closeLabel": "Accessible name for the close button.",
+  "props.showIcon": "Whether to show the type icon.",
+  "props.center": "Whether to center the content.",
+  "props.banner": "Whether to render as a full-width banner.",
+  "props.filled": "Whether to use a filled background.",
+  "props.closeText": "Close button text; replaces the default ×.",
+  "props.role": "Semantic role; use alert for urgent messages and status for routine ones.",
   "events.close": "Emitted when the close button is clicked.",
   "slots.default": "Body content.",
   "slots.title": "Custom title.",
-  "examples.BasicDemo": "Basic usage",
-  "props.closeLabel": "Accessible name for the close button."
+  "slots.icon": "Custom type icon.",
+  "slots.action": "Action area on the right.",
+  "examples.BasicDemo": "Basic usage"
 }

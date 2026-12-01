@@ -26,6 +26,29 @@ export interface Props {
    * @defaultEn Built-in "Close" (locale-aware)
    * @en Accessible name for the close button; defaults to the current locale label. */
   closeLabel?: string;
+  /** 是否展示类型图标。
+   * @default false
+   * @en Whether to show the type icon. */
+  showIcon?: boolean;
+  /** 是否居中内容。
+   * @default false
+   * @en Whether to center the content. */
+  center?: boolean;
+  /** 是否为通栏横幅。
+   * @default false
+   * @en Whether to render as a full-width banner. */
+  banner?: boolean;
+  /** 是否使用实色背景。
+   * @default false
+   * @en Whether to use a filled background. */
+  filled?: boolean;
+  /** 关闭按钮文本；设置后替代默认 ×。
+   * @en Close button text; replaces the default ×. */
+  closeText?: string;
+  /** 语义角色；紧急提示用 alert，普通提示用 status。
+   * @default 'alert'
+   * @en Semantic role; use alert for urgent messages and status for routine ones. */
+  role?: 'alert' | 'status';
 }
 
 /** 提示条事件。
@@ -45,46 +68,87 @@ export interface Slots {
   /** 自定义标题。
    * @en Custom title. */
   title: () => unknown;
+  /** 自定义类型图标。
+   * @en Custom type icon. */
+  icon: () => unknown;
+  /** 右侧操作区。
+   * @en Action area on the right. */
+  action: () => unknown;
 }
 </script>
 
 <script setup lang="ts">
 import { useUiloLocale } from '@uilo/kit-config';
+import { computed } from 'vue';
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   variant: 'info',
   title: '',
   closable: false,
   closeLabel: '',
+  showIcon: false,
+  center: false,
+  banner: false,
+  filled: false,
+  closeText: '',
+  role: 'alert',
 });
 
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
+
+const glyph = computed(
+  () =>
+    ({
+      info: 'i',
+      success: '✓',
+      warning: '!',
+      danger: '×',
+    })[props.variant],
+);
 </script>
 
 <template>
-  <div class="u-alert" :class="`u-alert--${variant}`" role="alert">
+  <div
+    class="u-alert"
+    :class="[
+      `u-alert--${variant}`,
+      {
+        'u-alert--center': center,
+        'u-alert--banner': banner,
+        'u-alert--filled': filled,
+      },
+    ]"
+    :role="role"
+  >
+    <span v-if="showIcon || $slots.icon" class="u-alert__icon" aria-hidden="true">
+      <slot name="icon">{{ glyph }}</slot>
+    </span>
     <div class="u-alert__content">
       <p v-if="title || $slots.title" class="u-alert__title">
         <slot name="title">{{ title }}</slot>
       </p>
       <div class="u-alert__body"><slot /></div>
     </div>
+    <div v-if="$slots.action" class="u-alert__action"><slot name="action" /></div>
     <button
       v-if="closable"
       type="button"
       class="u-alert__close"
+      :class="{ 'u-alert__close--text': closeText }"
       :aria-label="closeLabel || locale.common.close"
       @click="emit('close')"
     >
-      ×
+      {{ closeText || '×' }}
     </button>
   </div>
 </template>
 
 <style scoped>
 .u-alert {
+  --u-alert-accent: var(--uilo-color-state-info);
+
   display: flex;
   align-items: flex-start;
   box-sizing: border-box;
@@ -92,7 +156,7 @@ defineSlots<Slots>();
   gap: var(--uilo-space-2);
   padding: var(--uilo-space-3) var(--uilo-space-4);
   border: 1px solid var(--uilo-color-border-subtle);
-  border-left: 2px solid var(--uilo-color-state-info);
+  border-left: 2px solid var(--u-alert-accent);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
@@ -102,15 +166,61 @@ defineSlots<Slots>();
 }
 
 .u-alert--success {
-  border-left-color: var(--uilo-color-state-success);
+  --u-alert-accent: var(--uilo-color-state-success);
 }
 
 .u-alert--warning {
-  border-left-color: var(--uilo-color-state-warning);
+  --u-alert-accent: var(--uilo-color-state-warning);
 }
 
 .u-alert--danger {
-  border-left-color: var(--uilo-color-state-danger);
+  --u-alert-accent: var(--uilo-color-state-danger);
+}
+
+.u-alert--center {
+  align-items: center;
+  text-align: center;
+}
+
+.u-alert--center .u-alert__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.u-alert--banner {
+  padding-inline: var(--uilo-space-5);
+  border-inline: 0;
+  border-radius: 0;
+}
+
+.u-alert--filled {
+  border-color: transparent;
+  background: var(--u-alert-accent);
+  color: var(--uilo-color-action-primary-fg);
+}
+
+.u-alert--filled .u-alert__body,
+.u-alert--filled .u-alert__close {
+  color: inherit;
+}
+
+.u-alert__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--uilo-radius-full);
+  color: var(--u-alert-accent);
+  font-size: var(--uilo-font-size-12);
+  font-weight: var(--uilo-font-weight-semibold);
+  line-height: var(--uilo-line-height-none);
+}
+
+.u-alert--filled .u-alert__icon {
+  color: inherit;
 }
 
 .u-alert__content {
@@ -131,8 +241,16 @@ defineSlots<Slots>();
   display: none;
 }
 
+.u-alert__action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
 .u-alert__close {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: var(--uilo-space-6);
@@ -145,6 +263,13 @@ defineSlots<Slots>();
   font-size: var(--uilo-font-size-16);
   line-height: var(--uilo-line-height-none);
   cursor: pointer;
+}
+
+.u-alert__close--text {
+  width: auto;
+  height: auto;
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
 }
 
 .u-alert__close:hover {

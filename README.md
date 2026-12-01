@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-alert/blob/main/README.z
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Page-level semantic notice with a dismissible lifecycle.
+Page-level semantic notice with icons, actions, dismissible lifecycle, filled/banner and centered layouts.
 
 - Category：Feedback
 - Since：0.1.0
@@ -34,21 +34,47 @@ import { UAlert } from '@uilo/kit-alert';
   <div class="example-column">
     <section class="demo-item">
       <h3 class="demo-item__title">Info alert</h3>
-      <UAlert variant="info" title="Info">A new version will download in the background.</UAlert>
+      <UAlert variant="info" title="Info" show-icon
+        >A new version will download in the background.</UAlert
+      >
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Success alert</h3>
-      <UAlert variant="success" title="Saved">Settings are synced to all devices.</UAlert>
+      <UAlert variant="success" title="Saved" show-icon>Settings are synced to all devices.</UAlert>
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Heads up</h3>
-      <UAlert variant="warning" title="Heads up">This briefly interrupts downloads.</UAlert>
+      <UAlert variant="warning" title="Heads up" show-icon
+        >This briefly interrupts downloads.</UAlert
+      >
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Closable alert</h3>
-      <UAlert variant="danger" title="Failed" closable close-label="Close"
-        >Verification failed. Try again.</UAlert
+      <UAlert
+        variant="danger"
+        title="Failed"
+        show-icon
+        closable
+        close-text="Got it"
+        close-label="Close"
       >
+        Verification failed. Try again.
+        <template #action>
+          <button type="button" class="demo-action">Undo</button>
+        </template>
+      </UAlert>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Filled banner</h3>
+      <UAlert variant="warning" title="Maintenance" banner filled show-icon>
+        The service will be maintained at 23:00.
+      </UAlert>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Centered status</h3>
+      <UAlert variant="success" title="Deployment complete" center show-icon role="status">
+        All instances are back online.
+      </UAlert>
     </section>
   </div>
 </template>
@@ -73,6 +99,16 @@ import { UAlert } from '@uilo/kit-alert';
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
 }
+
+.demo-action {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  color: var(--uilo-color-action-primary);
+  font-size: var(--uilo-font-size-12);
+  background: transparent;
+  border: 1px solid currentcolor;
+  border-radius: var(--uilo-radius-sm);
+  cursor: pointer;
+}
 </style>
 ```
 
@@ -80,12 +116,18 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### Props
 
-| Prop          | Type           | Default                           | Description                           |
-| ------------- | -------------- | --------------------------------- | ------------------------------------- |
-| `variant?`    | `AlertVariant` | `'info'`                          | Semantic type.                        |
-| `title?`      | `string`       | `—`                               | Title.                                |
-| `closable?`   | `boolean`      | `false`                           | Whether the alert can be dismissed.   |
-| `closeLabel?` | `string`       | `Built-in "Close" (locale-aware)` | Accessible name for the close button. |
+| Prop          | Type                  | Default                           | Description                                                               |
+| ------------- | --------------------- | --------------------------------- | ------------------------------------------------------------------------- |
+| `variant?`    | `AlertVariant`        | `'info'`                          | Semantic type.                                                            |
+| `title?`      | `string`              | `—`                               | Title.                                                                    |
+| `closable?`   | `boolean`             | `false`                           | Whether the alert can be dismissed.                                       |
+| `closeLabel?` | `string`              | `Built-in "Close" (locale-aware)` | Accessible name for the close button.                                     |
+| `showIcon?`   | `boolean`             | `false`                           | Whether to show the type icon.                                            |
+| `center?`     | `boolean`             | `false`                           | Whether to center the content.                                            |
+| `banner?`     | `boolean`             | `false`                           | Whether to render as a full-width banner.                                 |
+| `filled?`     | `boolean`             | `false`                           | Whether to use a filled background.                                       |
+| `closeText?`  | `string`              | `—`                               | Close button text; replaces the default ×.                                |
+| `role?`       | `'alert' \| 'status'` | `'alert'`                         | Semantic role; use alert for urgent messages and status for routine ones. |
 
 ### Events
 
@@ -95,10 +137,12 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### Slots
 
-| Slot      | Payload | Description   |
-| --------- | ------- | ------------- |
-| `default` | —       | Body content. |
-| `title`   | —       | Custom title. |
+| Slot      | Payload | Description               |
+| --------- | ------- | ------------------------- |
+| `default` | —       | Body content.             |
+| `title`   | —       | Custom title.             |
+| `icon`    | —       | Custom type icon.         |
+| `action`  | —       | Action area on the right. |
 
 ### Type definitions
 

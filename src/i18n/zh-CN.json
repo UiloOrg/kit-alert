@@ -1,4 +1,20 @@
 {
   "meta.title": "提示条",
-  "meta.description": "页面级语义提示，支持生命周期关闭。"
+  "meta.description": "页面级语义提示，支持图标、操作区、关闭生命周期、实色/通栏与居中布局。",
+  "props.variant": "语义类型。",
+  "props.title": "标题。",
+  "props.closable": "是否可关闭。",
+  "props.closeLabel": "关闭按钮的无障碍名称。",
+  "props.showIcon": "是否展示类型图标。",
+  "props.center": "是否居中内容。",
+  "props.banner": "是否为通栏横幅。",
+  "props.filled": "是否使用实色背景。",
+  "props.closeText": "关闭按钮文本；设置后替代默认 ×。",
+  "props.role": "语义角色；紧急提示用 alert，普通提示用 status。",
+  "events.close": "点击关闭按钮。",
+  "slots.default": "正文内容。",
+  "slots.title": "自定义标题。",
+  "slots.icon": "自定义类型图标。",
+  "slots.action": "右侧操作区。",
+  "examples.BasicDemo": "基础用法"
 }
