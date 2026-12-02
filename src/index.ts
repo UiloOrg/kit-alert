@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UAlert } from './UAlert.vue';
 export type {
   AlertVariant,

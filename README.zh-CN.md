@@ -114,19 +114,19 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### 属性
 
-| 属性           | 类型                  | 默认值                    | 说明                                            |
-| -------------- | --------------------- | ------------------------- | ----------------------------------------------- |
-| `variant?`     | `AlertVariant`        | `'info'`                  | 语义类型。                                      |
-| `title?`       | `string`              | `—`                       | 标题。                                          |
-| `description?` | `string`              | `—`                       | 补充描述，显示在标题下方。                      |
-| `closable?`    | `boolean`             | `false`                   | 是否可关闭。                                    |
-| `closeLabel?`  | `string`              | `内置“关闭”（随 locale）` | 关闭按钮的无障碍名称。                          |
-| `showIcon?`    | `boolean`             | `false`                   | 是否展示类型图标。                              |
-| `center?`      | `boolean`             | `false`                   | 是否居中内容。                                  |
-| `banner?`      | `boolean`             | `false`                   | 是否为通栏横幅。                                |
-| `filled?`      | `boolean`             | `false`                   | 是否使用实色背景。                              |
-| `closeText?`   | `string`              | `—`                       | 关闭按钮文本；设置后替代默认 ×。                |
-| `role?`        | `'alert' \| 'status'` | `'alert'`                 | 语义角色；紧急提示用 alert，普通提示用 status。 |
+| 属性           | 类型                  | 默认值    | 说明                                            |
+| -------------- | --------------------- | --------- | ----------------------------------------------- |
+| `variant?`     | `AlertVariant`        | `'info'`  | 语义类型。                                      |
+| `title?`       | `string`              | `''`      | 标题。                                          |
+| `description?` | `string`              | `''`      | 补充描述，显示在标题下方。                      |
+| `closable?`    | `boolean`             | `false`   | 是否可关闭。                                    |
+| `closeLabel?`  | `string`              | `''`      | 关闭按钮的无障碍名称。                          |
+| `showIcon?`    | `boolean`             | `false`   | 是否展示类型图标。                              |
+| `center?`      | `boolean`             | `false`   | 是否居中内容。                                  |
+| `banner?`      | `boolean`             | `false`   | 是否为通栏横幅。                                |
+| `filled?`      | `boolean`             | `false`   | 是否使用实色背景。                              |
+| `closeText?`   | `string`              | `''`      | 关闭按钮文本；设置后替代默认 ×。                |
+| `role?`        | `'alert' \| 'status'` | `'alert'` | 语义角色；紧急提示用 alert，普通提示用 status。 |
 
 ### 事件
 

@@ -121,19 +121,19 @@ import { UAlert } from '@uilo/kit-alert';
 
 ### Props
 
-| Prop           | Type                  | Default                           | Description                                                               |
-| -------------- | --------------------- | --------------------------------- | ------------------------------------------------------------------------- |
-| `variant?`     | `AlertVariant`        | `'info'`                          | Semantic type.                                                            |
-| `title?`       | `string`              | `—`                               | Title.                                                                    |
-| `description?` | `string`              | `—`                               | Supplementary description below the title.                                |
-| `closable?`    | `boolean`             | `false`                           | Whether the alert can be dismissed.                                       |
-| `closeLabel?`  | `string`              | `Built-in "Close" (locale-aware)` | Accessible name for the close button.                                     |
-| `showIcon?`    | `boolean`             | `false`                           | Whether to show the type icon.                                            |
-| `center?`      | `boolean`             | `false`                           | Whether to center the content.                                            |
-| `banner?`      | `boolean`             | `false`                           | Whether to render as a full-width banner.                                 |
-| `filled?`      | `boolean`             | `false`                           | Whether to use a filled background.                                       |
-| `closeText?`   | `string`              | `—`                               | Close button text; replaces the default ×.                                |
-| `role?`        | `'alert' \| 'status'` | `'alert'`                         | Semantic role; use alert for urgent messages and status for routine ones. |
+| Prop           | Type                  | Default   | Description                                                               |
+| -------------- | --------------------- | --------- | ------------------------------------------------------------------------- |
+| `variant?`     | `AlertVariant`        | `'info'`  | Semantic type.                                                            |
+| `title?`       | `string`              | `''`      | Title.                                                                    |
+| `description?` | `string`              | `''`      | Supplementary description below the title.                                |
+| `closable?`    | `boolean`             | `false`   | Whether the alert can be dismissed.                                       |
+| `closeLabel?`  | `string`              | `''`      | Accessible name for the close button.                                     |
+| `showIcon?`    | `boolean`             | `false`   | Whether to show the type icon.                                            |
+| `center?`      | `boolean`             | `false`   | Whether to center the content.                                            |
+| `banner?`      | `boolean`             | `false`   | Whether to render as a full-width banner.                                 |
+| `filled?`      | `boolean`             | `false`   | Whether to use a filled background.                                       |
+| `closeText?`   | `string`              | `''`      | Close button text; replaces the default ×.                                |
+| `role?`        | `'alert' \| 'status'` | `'alert'` | Semantic role; use alert for urgent messages and status for routine ones. |
 
 ### Events
 

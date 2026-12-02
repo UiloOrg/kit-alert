@@ -1,7 +1,7 @@
 import { UiloConfigProvider, enUS } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
 import { h } from 'vue';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import UAlert from '../src/UAlert.vue';
 
@@ -21,6 +21,19 @@ describe('UAlert', () => {
     const wrapper = mount(UAlert, { props: { closable: true } });
     await wrapper.find('.u-alert__close').trigger('click');
     expect(wrapper.emitted('close')).toHaveLength(1);
+  });
+
+  it('全局 componentsDefault 的 close 处理器会执行', async () => {
+    const close = vi.fn();
+    const wrapper = mount(UiloConfigProvider, {
+      props: {
+        config: { componentsDefault: { UAlert: { events: { close } } } },
+      },
+      slots: { default: () => h(UAlert, { closable: true }) },
+    });
+    await wrapper.find('.u-alert__close').trigger('click');
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(wrapper.findComponent(UAlert).emitted('close')).toHaveLength(1);
   });
 
   it('关闭按钮使用内置本地化名称', () => {

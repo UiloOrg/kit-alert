@@ -87,10 +87,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useComponentEvents, useComponentProps, useUiloLocale } from '@uilo/kit-config';
 import { computed } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   variant: 'info',
   title: '',
   description: '',
@@ -103,10 +103,18 @@ const props = withDefaults(defineProps<Props>(), {
   closeText: '',
   role: 'alert',
 });
-
 const emit = defineEmits<Emits>();
+
+const props = useComponentProps('UAlert', rawProps);
+
+const eventDefaults = useComponentEvents('UAlert');
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
+
+const handleClose = (): void => {
+  eventDefaults.value?.close?.();
+  emit('close');
+};
 
 const glyph = computed(
   () =>
@@ -151,7 +159,7 @@ const glyph = computed(
       class="u-alert__close"
       :class="{ 'u-alert__close--text': closeText }"
       :aria-label="closeLabel || locale.common.close"
-      @click="emit('close')"
+      @click="handleClose"
     >
       <slot name="close-icon">{{ closeText || '×' }}</slot>
     </button>
