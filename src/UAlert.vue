@@ -202,7 +202,7 @@ const glyph = computed(
 }
 
 .u-alert--banner {
-  padding-inline: var(--uilo-space-5);
+  padding-inline: calc(var(--uilo-space-4) + var(--uilo-space-1));
   border-inline: 0;
   border-radius: 0;
 }
