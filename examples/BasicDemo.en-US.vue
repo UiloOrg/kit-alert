@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
 import { UAlert } from '@uilo/kit-alert';
 </script>
 
@@ -37,7 +39,7 @@ import { UAlert } from '@uilo/kit-alert';
       >
         Verification failed. Try again.
         <template #action>
-          <button type="button" class="demo-action">Undo</button>
+          <UButton size="sm" variant="secondary">Undo</UButton>
         </template>
       </UAlert>
     </section>
@@ -75,15 +77,5 @@ import { UAlert } from '@uilo/kit-alert';
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
-}
-
-.demo-action {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  color: var(--uilo-color-action-primary);
-  font-size: var(--uilo-font-size-12);
-  background: transparent;
-  border: 1px solid currentcolor;
-  border-radius: var(--uilo-radius-sm);
-  cursor: pointer;
 }
 </style>
