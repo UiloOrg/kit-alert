@@ -176,8 +176,8 @@ const glyph = computed(
   width: 100%;
   gap: var(--uilo-space-2);
   padding: var(--uilo-space-3) var(--uilo-space-4);
-  border: 1px solid var(--uilo-color-border-subtle);
-  border-left: 2px solid var(--u-alert-accent);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
+  border-left: var(--uilo-border-width-strong) solid var(--u-alert-accent);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
@@ -232,8 +232,8 @@ const glyph = computed(
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  width: var(--uilo-size-18);
+  height: var(--uilo-size-18);
   border-radius: var(--uilo-radius-full);
   color: var(--u-alert-accent);
   font-size: var(--uilo-font-size-12);
@@ -305,7 +305,7 @@ const glyph = computed(
 }
 
 .u-alert__close:focus-visible {
-  outline: 2px solid var(--uilo-color-action-primary);
-  outline-offset: 2px;
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-action-primary);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 </style>
