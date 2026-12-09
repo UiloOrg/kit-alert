@@ -299,13 +299,17 @@ const glyph = computed(
   font-size: var(--uilo-font-size-12);
 }
 
-.u-alert__close:hover {
-  color: var(--uilo-color-text-primary);
-  background: var(--uilo-color-bg-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .u-alert__close:hover {
+    color: var(--uilo-color-text-primary);
+    background: var(--uilo-color-bg-subtle);
+  }
 }
 
-.u-alert__close:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
+@media (pointer: coarse), (width <= 640px) {
+  .u-alert__close:not(.u-alert__close--text) {
+    width: var(--uilo-control-height-touch-min);
+    height: var(--uilo-control-height-touch-min);
+  }
 }
 </style>
