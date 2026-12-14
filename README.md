@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-alert/blob/main/README.z
 
 Page-level semantic notice with icons, actions, dismissible lifecycle, filled/banner and centered layouts.
 
-- Category：Feedback
-- Since：0.1.0
-- Repository：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
-- Documentation：[uilo.dev/components/alert](https://uilo.dev/components/alert)
+- Category: Feedback
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
+- Documentation: [uiloorg.github.io/kit/components/alert](https://uiloorg.github.io/kit/components/alert)
 
 ## Install
 
