@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import { h } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
 
-import UAlert from '../src/UAlert.vue';
+import { UAlert } from '../src';
 
 describe('UAlert', () => {
   it('渲染变体、标题与默认插槽', () => {
