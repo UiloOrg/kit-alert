@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-alert/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 页面级语义提示，支持图标、操作区、关闭生命周期、实色/通栏与居中布局。
 
 - 分类：反馈
