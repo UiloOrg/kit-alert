@@ -12,7 +12,6 @@
 页面级语义提示，支持图标、操作区、关闭生命周期、实色/通栏与居中布局。
 
 - 分类：反馈
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-alert](https://github.com/UiloOrg/kit-alert)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/alert](https://uiloorg.github.io/kit/zh-CN/components/alert)
 
