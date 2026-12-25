@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-alert",
   "version": "1.0.0",
-  "description": "Uilo base-vue UAlert 组件",
+  "description": "UAlert component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
